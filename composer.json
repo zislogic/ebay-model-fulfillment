@@ -1,0 +1,56 @@
+{
+    "name": "zislogic/ebay-model-fulfillment",
+    "description": "Canonical eBay fulfillment domain model for Laravel — orders, line items, and fulfillment tracking shared by MIP, Trading API, and other packages",
+    "keywords": ["laravel", "ebay", "fulfillment", "orders", "model"],
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "illuminate/contracts": "^12.0",
+        "illuminate/database": "^12.0",
+        "illuminate/support": "^12.0",
+        "zislogic/ebay-connector": "@dev"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "mockery/mockery": "^1.6",
+        "orchestra/testbench": "^10.0",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Zislogic\\Ebay\\Model\\Fulfillment\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Zislogic\\Ebay\\Model\\Fulfillment\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Zislogic\\Ebay\\Model\\Fulfillment\\EbayFulfillmentServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "analyse": "vendor/bin/phpstan analyse --memory-limit=512M"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../ebay-connector",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true
+    }
+}
