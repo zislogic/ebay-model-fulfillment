@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Zislogic\Ebay\Model\Fulfillment\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 use Zislogic\Ebay\Connector\Models\EbayCredential;
 
 /**
@@ -29,14 +31,14 @@ use Zislogic\Ebay\Connector\Models\EbayCredential;
  * @property string|null $ship_to_state
  * @property string|null $ship_to_zip
  * @property string|null $ship_to_country
- * @property \Illuminate\Support\Carbon|null $ordered_at
- * @property \Illuminate\Support\Carbon|null $paid_at
- * @property \Illuminate\Support\Carbon $imported_at
+ * @property Carbon|null $ordered_at
+ * @property Carbon|null $paid_at
+ * @property Carbon $imported_at
  * @property array<string, mixed>|null $meta
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  * @property-read EbayCredential $credential
- * @property-read \Illuminate\Database\Eloquent\Collection<int, FulfillmentOrderLine> $lines
+ * @property-read Collection<int, FulfillmentOrderLine> $lines
  *
  * @method static Builder<static> forCredential(int $credentialId)
  * @method static Builder<static> unfulfilled()
@@ -92,7 +94,7 @@ final class FulfillmentOrder extends Model
     }
 
     /**
-     * @param Builder<static> $query
+     * @param  Builder<static>  $query
      * @return Builder<static>
      */
     public function scopeForCredential(Builder $query, int $credentialId): Builder
@@ -103,7 +105,7 @@ final class FulfillmentOrder extends Model
     /**
      * Orders that have at least one unfulfilled line item.
      *
-     * @param Builder<static> $query
+     * @param  Builder<static>  $query
      * @return Builder<static>
      */
     public function scopeUnfulfilled(Builder $query): Builder

@@ -7,6 +7,7 @@ namespace Zislogic\Ebay\Model\Fulfillment\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -22,11 +23,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $fulfillment_status
  * @property string|null $tracking_number
  * @property string|null $shipping_carrier
- * @property \Illuminate\Support\Carbon|null $shipped_at
- * @property \Illuminate\Support\Carbon|null $fulfilled_at
+ * @property Carbon|null $shipped_at
+ * @property Carbon|null $fulfilled_at
  * @property array<string, mixed>|null $meta
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  * @property-read FulfillmentOrder|null $order
  *
  * @method static Builder<static> unfulfilled()
@@ -74,7 +75,7 @@ final class FulfillmentOrderLine extends Model
     /**
      * Lines that have not been fulfilled on eBay yet.
      *
-     * @param Builder<static> $query
+     * @param  Builder<static>  $query
      * @return Builder<static>
      */
     public function scopeUnfulfilled(Builder $query): Builder
@@ -85,7 +86,7 @@ final class FulfillmentOrderLine extends Model
     /**
      * Lines that have been marked as shipped (by a plugin).
      *
-     * @param Builder<static> $query
+     * @param  Builder<static>  $query
      * @return Builder<static>
      */
     public function scopeShipped(Builder $query): Builder
@@ -96,7 +97,7 @@ final class FulfillmentOrderLine extends Model
     /**
      * Lines shipped but not yet exported to eBay.
      *
-     * @param Builder<static> $query
+     * @param  Builder<static>  $query
      * @return Builder<static>
      */
     public function scopePendingExport(Builder $query): Builder
